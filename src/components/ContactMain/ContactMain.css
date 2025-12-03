@@ -1,0 +1,8 @@
+.contactpleceholdertext::placeholder {
+    color: #666666;
+}
+.contactpleceholdertext:focus {
+    border: 2px solid #00B207; /* رنگ بوردر در حالت فوکوس */
+    outline: none;             /* خط پیشفرض مرورگر رو حذف کن */
+  }
+  

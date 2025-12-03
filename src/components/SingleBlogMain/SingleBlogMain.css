@@ -1,0 +1,28 @@
+.socialIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .socialIcon:hover {
+    background-color: #00B207;
+  }
+  
+  .socialIcon:hover svg path {
+    fill: white;
+  }
+  .rundedsinglepage {
+    border-radius: 100%;
+    background-color: #e91717;
+  }
+  .singlebloginput::placeholder  {
+    color: #666666;
+    size: 16px;
+  }
+  .singlebloginput:focus {
+    outline: none;       /* حذف outline آبی */
+  }

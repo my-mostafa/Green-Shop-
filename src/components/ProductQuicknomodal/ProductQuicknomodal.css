@@ -1,0 +1,29 @@
+.borderdpromodal {
+    border-bottom: 1px solid #E6E6E6;
+    padding-bottom: 23px;
+    margin-bottom: 23px;
+}
+.borderdpromodalline {
+    border-bottom: 1px solid #E6E6E6;
+    border-top: 1px solid #E6E6E6;
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+.socialIcond {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-top: -6px;
+  }
+  
+  .socialIcond:hover {
+    background-color: #00B207;
+  }
+  
+  .socialIcond:hover svg path {
+    fill: white;
+  }

@@ -1,0 +1,199 @@
+/* پس‌زمینه مودال */
+.BannarOverlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 50;
+  }
+  
+  /* جعبه مودال */
+  .BannarContent {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    max-width: 900px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    animation: BannarFadeIn 0.3s ease-out;
+    overflow: hidden;
+    display: flex;
+    direction: ltr;
+  }
+  
+  /* بخش سمت چپ (تصویر) */
+  .BannarBody .BannarImageSection {
+    flex: 1;
+    position: relative;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .BannarBody .BannarImageSection img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+  }
+  
+  /* بخش سمت راست (محتوا) */
+  .BannarBody .BannarContentSection {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+  }
+  
+  /* دکمه بستن */
+  .BannarClose {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #999;
+    z-index: 10;
+  }
+  
+  .BannarClose:hover {
+    color: #000;
+  }
+  
+  /* محتوای مودال */
+  .BannarBody {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+  
+  .BannarBody h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+  
+  .BannarBody p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 1rem;
+  }
+  
+  .BannarBody .highlight {
+    color: #fca311;
+  }
+  .BannarBody .highlight2 {
+    color: #999999;
+  
+  }
+  
+  .BannarBody .BannarInputGroup {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: 1rem;
+  }
+  
+  .BannarBody input[type="email"] {
+    flex-grow: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+  
+  .BannarButton {
+    background: #16a34a;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  
+  .BannarButton:hover {
+    background: #15803d;
+  }
+  
+  .BannarBody .BannarDoNotShow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    color: #777;
+    margin-top: 2rem;
+  }
+  
+  /* استایل‌های مربوط به بخش Summer Sale در بالا سمت راست */
+  .BannarContent .BannarSaleInfo {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    text-align: right;
+  }
+  
+  .BannarContent .BannarSaleInfo h4 {
+    font-size: 0.8rem;
+    color: #888;
+    margin: 0;
+  }
+  
+  .BannarContent .BannarSaleInfo h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #38b000;
+    margin: 0;
+  }
+  
+  .BannarContent .BannarSaleInfo p {
+    font-size: 0.7rem;
+    color: #999;
+    margin: 0;
+  }
+  
+  /* انیمیشن نمایش */
+  @keyframes BannarFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  /* تنظیمات واکنشگرا */
+  @media (max-width: 768px) {
+    .BannarBody {
+      flex-direction: column;
+    }
+    
+    .BannarBody .BannarImageSection {
+      height: 300px;
+    }
+    
+    .BannarBody .BannarContentSection {
+      padding: 20px;
+      align-items: center;
+      text-align: center;
+    }
+  
+    .BannarContent .BannarSaleInfo {
+      position: static;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+  }

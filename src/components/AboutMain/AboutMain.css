@@ -1,0 +1,65 @@
+.aboutmainmygradient {
+    background: linear-gradient(to bottom, #F2F2F2, #FFFFFF);
+  }
+
+  .aboutmainboxshayre {
+    transition: box-shadow 0.4s ease; /* فقط سایه نرم تغییر کنه */
+  }
+  
+  .aboutmainboxshayre:hover {
+    box-shadow: 0px 0px 20px rgb(202, 202, 202);
+  }
+/* global.css */
+.aboutmainscrollNoScrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+.aboutmainscrollNoScrollbar {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}  
+
+
+
+  .aboutmainsocialIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .aboutmainsocialIcon:hover {
+    background-color: #00B207;
+  }
+  
+  .aboutmainfollowimgwrapper {
+    position: relative;
+    display: inline-block;
+    overflow: hidden; 
+    border-radius: 8px;
+    border-bottom-right-radius:0px ;
+    border-bottom-left-radius:0px ;
+  }
+  
+  .aboutmainfollowoverlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .aboutmainfollowimgwrapper:hover .aboutmainfollowoverlay {
+    opacity: 1;
+  }
+  
+  .aboutmainfollowicon {
+    width: 32px;
+    height: 32px;
+  }
+  

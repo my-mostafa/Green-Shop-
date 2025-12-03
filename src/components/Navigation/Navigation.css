@@ -1,0 +1,50 @@
+.socialIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .socialIcon:hover {
+    background-color: #00B207;
+  }
+  
+  .socialIcon:hover svg path {
+    fill: white;
+  }
+  .navborder {
+    border-bottom: 1px solid transparent; 
+    transition: border-color 0.2s ease; 
+  }
+  
+  .navborder:hover {
+    border-bottom-color: #00B207; 
+  }
+
+  .navFooterTitle {
+    color: white;
+    font-size: 16px;
+    font-weight: 500; /* Medium */
+    margin-bottom: 1rem;
+  }
+  
+  .navFooterLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .navFooterLink {
+    color: #9ca3af;
+    font-size: 14px;
+    font-weight: 400; /* Regular */
+    transition: color 0.2s ease-in-out;
+  }
+  
+  .navFooterLink:hover {
+    color: white;
+  }
+  

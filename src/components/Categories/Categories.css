@@ -1,0 +1,17 @@
+.Categorcard {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  
+}
+
+.Categorcard:hover {
+  border-color: #2C742F;
+  box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
+}
+
+.Categorname {
+  transition: color 0.3s ease;
+}
+
+.Categorcard:hover .Categorname {
+  color: #2C742F;
+}

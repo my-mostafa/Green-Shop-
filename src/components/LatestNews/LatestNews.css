@@ -1,0 +1,16 @@
+.Newsbox {
+    transition: all 0.4s ease; /* نرم شدن همه تغییرات */
+  }
+  
+  .Newsboxdate,
+  .Newsboxtext {
+    transition: all 0.4s ease; /* نرم شدن رنگ و بک‌گراند */
+  }
+  .Newsbox:hover .Newsboxdate {
+    background-color: white;
+  }
+  
+  .Newsbox:hover {
+    box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.15);
+  }
+  

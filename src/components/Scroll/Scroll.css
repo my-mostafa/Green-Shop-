@@ -1,0 +1,21 @@
+.scrolltopbtn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 10px 20px; /* پهن‌تر برای مستطیل */
+  border-radius: 12px; /* گوشه‌ های گرد */
+  z-index: 1000;
+  font-size: 20px;
+  background-color: #cbffbb;
+  color: black;
+  display: none; 
+}
+
+.scrolltopbtn.show {
+  display: block;
+}
+
+.scrolltopbtn:hover {
+  background-color: #45eb12;
+  color: white;
+}
