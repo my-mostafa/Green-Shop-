@@ -14,7 +14,7 @@ This project focuses on **performance**, **modular component structure**, and a 
 - 🎨 Sleek and modern UI with Tailwind CSS
 - 🛍️ Product listing and categorization
 - 🗂️ Pages for Home, Shop, About, Blog, and Contact
-- ❤️ Wishlist / Favorites (in progress)
+- ❤️ Wishlist / Favorites
 - ✨ Interactive animations and hover effects
 - 🧩 Modular and scalable component structure
 - ⚡ Fast development with Vite
@@ -36,32 +36,42 @@ This project focuses on **performance**, **modular component structure**, and a 
 
 1. Clone the repository:
 
+```bash
 git clone https://github.com/my-mostafa/GreenShop.git
+```
 
 2. Enter the project directory:
 
+```bash
 cd GreenShop
+```
 
 3. Install dependencies:
 
+```bash
 npm install
+```
 
 4. Run the development server:
 
+```bash
 npm run dev
+```
 
-5. Open http://localhost:5173 in your browser ✔
+5. Open [http://localhost:5173](http://localhost:5173) in your browser ✔
 
 ---
 
 ## 📂 Project Structure
 
+```
 src/
  ├── components/   # Reusable UI components
  ├── pages/        # Main pages of the website
  ├── assets/       # Images, icons, and static files
  ├── redux/        # Redux Toolkit store and slices
  └── App.jsx       # Main entry point
+```
 
 ---
 
@@ -76,7 +86,6 @@ src/
 - Advanced shopping cart system
 - Product detail pages
 - Filters and search functionality
-- Integration with backend API
 - Wishlist and user authentication
 
 ---
