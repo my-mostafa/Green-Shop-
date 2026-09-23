@@ -1,42 +1,46 @@
 # 🛒 Green Shop — Modern E-Commerce Frontend
 
-**Green Shop** is a clean, modern, and fully responsive **e-commerce website** built with **React** and **Tailwind CSS**.  
-This project focuses on **performance**, **modular component structure**, and **smooth user experience**.  
+A clean, modern, and fully responsive **e-commerce front-end** for a fresh produce store (fruits, vegetables, and farm products), built with **React**, **Redux Toolkit**, **Vite**, and **Tailwind CSS**.
+
+This project focuses on **performance**, **modular component structure**, and a **smooth user experience**.
+
+🔗 **Live Demo:** _Coming soon..._
 
 ---
 
 ## 🚀 Features
 
-- 🖥️ Fully responsive design for all devices  
-- 🎨 Sleek and modern UI with Tailwind CSS  
-- 🛍️ Product listing and categorization  
-- ❤️ Wishlist / Favorites (in progress)  
-- ✨ Interactive animations and hover effects  
-- 🧩 Modular and scalable component structure  
-- ⚡ Fast development with Vite  
+- 🖥️ Fully responsive design for all devices
+- 🎨 Sleek and modern UI with Tailwind CSS
+- 🛍️ Product listing and categorization
+- 🗂️ Pages for Home, Shop, About, Blog, and Contact
+- ❤️ Wishlist / Favorites (in progress)
+- ✨ Interactive animations and hover effects
+- 🧩 Modular and scalable component structure
+- ⚡ Fast development with Vite
+- 🧠 Global state management with Redux Toolkit
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **React 18**  
-- **Vite**  
-- **Tailwind CSS**  
-- **React Icons / Bootstrap Icons**  
-- **JavaScript / TypeScript (optional)**  
+- **React 18**
+- **Vite**
+- **Tailwind CSS**
+- **Redux Toolkit**
+- **JavaScript (ES6+)**
 
 ---
 
 ## ⚙️ Installation & Running
 
 1. Clone the repository:
-```bash
-git clone https://github.com/my-mostafa/Green-Shop-.git
 
+git clone https://github.com/my-mostafa/GreenShop.git
 
 2. Enter the project directory:
 
-cd Green-Shop-
+cd GreenShop
 
 3. Install dependencies:
 
@@ -46,53 +50,43 @@ npm install
 
 npm run dev
 
+5. Open http://localhost:5173 in your browser ✔
 
-Open http://localhost:5173 in your browser ✔
+---
 
-
-📂 Project Structure
+## 📂 Project Structure
 
 src/
- ├── components/   # Reusable components
+ ├── components/   # Reusable UI components
  ├── pages/        # Main pages of the website
  ├── assets/       # Images, icons, and static files
- ├── styles/       # Tailwind and custom styles
- ├── hooks/        # Custom React hooks
- ├── context/      # Context API for global state
+ ├── redux/        # Redux Toolkit store and slices
  └── App.jsx       # Main entry point
 
+---
 
-📌 Status
+## 📌 Status
 
-🚧 Work In Progress — continuously improving and adding new features
+🚧 **Work In Progress** — continuously improving and adding new features.
 
+---
 
+## 🌟 Roadmap
 
-🌟 Roadmap
+- Advanced shopping cart system
+- Product detail pages
+- Filters and search functionality
+- Integration with backend API
+- Wishlist and user authentication
 
-Advanced shopping cart system
+---
 
-Product detail pages
+## 💡 About this Project
 
-Filters and search functionality
+Green Shop is designed to showcase my front-end development skills, including:
 
-Smooth animations for UI
-
-Integration with backend API
-
-Wishlist and user authentication
-
-
-💡 About this Project
-
-Green Shop is designed to showcase my frontend development skills, including:
-
-Clean and modular React architecture
-
-Efficient UI/UX design with Tailwind
-
-Component-based scalability
-
-Fast development workflow using Vite
-
-
+- Clean and modular React architecture
+- Efficient UI/UX design with Tailwind CSS
+- Component-based scalability
+- State management with Redux Toolkit
+- Fast development workflow using Vite
