@@ -18,7 +18,7 @@ const HeaderBottom = ({ themeb = "dark" }) => {
     const iconColor = themeb === "dark" ? "#fff" : "#666666";
   
     return (
-      <nav className={`w-full h-[60px] flex items-center ${bgClass} ${bord}`}>
+      <nav className={`w-full h-[60px] hidden md:flex items-center ${bgClass} ${bord}`}>
         <div className="w-full max-w-[1319px] mx-auto flex justify-between items-center px-4">
           <div>
             <ul className="flex gap-6 items-center">
@@ -45,7 +45,7 @@ const HeaderBottom = ({ themeb = "dark" }) => {
               ))}
             </ul>
           </div>
-          <div className="flex items-center">
+          <div className="items-center hidden min-[860px]:flex">
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
               <path
                 d="M17.4359 4.375C18.9193 4.77396 20.2718 5.55567 21.358 6.64184C22.4441 7.72801 23.2258 9.08051 23.6248 10.5639"
@@ -69,7 +69,7 @@ const HeaderBottom = ({ themeb = "dark" }) => {
                 strokeLinejoin="round"
               />
             </svg>
-            <Link to="/contact" className={`${textColor} ml-2`}> (219) 555-0114 </Link>
+            <Link to="/contact" className={`${textColor}  ml-2`}> (219) 555-0114 </Link>
           </div>
         </div>
       </nav>

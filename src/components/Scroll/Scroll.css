@@ -1,21 +1,76 @@
 .scrolltopbtn {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  padding: 10px 20px; /* پهن‌تر برای مستطیل */
-  border-radius: 12px; /* گوشه‌ های گرد */
+  right: 24px;
+  bottom: 24px;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #2c3e50;
+  font-size: 18px;
+  cursor: pointer;
   z-index: 1000;
-  font-size: 20px;
-  background-color: #cbffbb;
-  color: black;
-  display: none; 
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(20px);
 }
 
 .scrolltopbtn.show {
-  display: block;
+  display: flex;
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .scrolltopbtn:hover {
   background-color: #45eb12;
-  color: white;
+  color: #ffffff;
+  border-color: #45eb12;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(69, 235, 18, 0.4);
+}
+
+.scrolltopbtn:active {
+  transform: translateY(-2px) scale(0.95);
+}
+
+.scrolltopbtn svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.scrolltopbtn:hover svg {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .scrolltopbtn.show {
+    display: none;
+  }
+}
+
+@media (min-width: 1400px) {
+  .scrolltopbtn {
+    right: 40px;
+    bottom: 40px;
+  }
 }

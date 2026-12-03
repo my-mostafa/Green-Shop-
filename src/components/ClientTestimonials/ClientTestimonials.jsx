@@ -43,8 +43,6 @@ const testimonialsData = [
     image: "../../../public/images/clientImage(1).png",
     rating: 5
   }
-
-
 ];
 
 const ClientTestimonials = () => {
@@ -83,13 +81,15 @@ const ClientTestimonials = () => {
   };
 
   return (
-    <div className="bg-gray-100 font-poppins">
-      <div className="w-full max-w-[1320px] mx-auto mt-[60px] pb-[32px] ">
-        <div className="flex justify-between items-center pt-[60px]">
-          <h2 className="text-3xl font-poppins font-semibold text-gray-900 ms-2">
+    <div className="bg-gray-100 font-poppins max-[1320px]:px-3">
+      <div className="w-full max-w-[1320px] mx-auto mt-[60px] max-[640px]:mt-[40px] pb-[32px]">
+        <div className="flex justify-between items-center pt-[60px] max-[640px]:pt-[40px]">
+          <h2 className="text-3xl font-poppins font-semibold text-gray-900 ms-2
+                         max-[1200px]:text-2xl
+                         max-[640px]:text-xl">
             Client Testimonials
           </h2>
-          <span className="flex gap-3">
+          <span className="flex gap-3 max-[640px]:hidden">
             {/* دکمه چپ */}
             <svg
               onClick={handleScrollLeft}
@@ -208,7 +208,7 @@ const ClientTestimonials = () => {
         {/* اسکرول مخفی */}
         <div
           ref={scrollRef}
-          className="overflow-x-auto scroll-smooth mt-8 mb-[60px] [&::-webkit-scrollbar]:hidden"
+          className="overflow-x-auto scroll-smooth mt-8 mb-[60px] [&::-webkit-scrollbar]:hidden touch-pan-x"
           style={{
             msOverflowStyle: "none",
             scrollbarWidth: "none"
@@ -218,7 +218,10 @@ const ClientTestimonials = () => {
             {testimonialsData.map((item) => (
               <div
                 key={item.id}
-                className="p-[24px] bg-white rounded-lg shadow-lg w-[424px] flex-shrink-0"
+                className="p-[24px] bg-white rounded-lg shadow-lg w-[424px] flex-shrink-0
+                           max-[1200px]:w-[360px]
+                           max-[640px]:w-[300px] max-[640px]:p-[20px]
+                           max-[400px]:w-[280px]"
               >
                 <div>
                   <svg
@@ -237,17 +240,21 @@ const ClientTestimonials = () => {
                     />
                   </svg>
                 </div>
-                <p className="mt-[16px] text-sm font-normal text-gray-700">
+                <p className="mt-[16px] text-sm font-normal text-gray-700
+                              max-[1200px]:text-[13px]
+                              max-[640px]:text-xs">
                   {item.text}
                 </p>
                 <div className="flex items-center justify-between mt-4">
                   <span className="flex mt-2 gap-4">
                     <img src={item.image} alt={item.name} />
                     <span className="flex flex-col justify-center">
-                      <span className="text-base font-medium text-gray-900">
+                      <span className="text-base font-medium text-gray-900
+                                       max-[1200px]:text-sm">
                         {item.name}
                       </span>
-                      <span className="text-sm font-normal text-gray-400">
+                      <span className="text-sm font-normal text-gray-400
+                                       max-[1200px]:text-xs">
                         {item.role}
                       </span>
                     </span>

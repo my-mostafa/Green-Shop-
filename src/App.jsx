@@ -19,7 +19,6 @@ import ShoppingCart from "./pages/ShoppingCart/ShoppingCart";
 import Home from "./pages/Home/Home";
 import Shop from "./pages/Shop/Shop";
 import Wishlist from "./pages/Wishlist/Wishlist";
-import T from "./pages/T/T";
 import ProductsDetailsDescription from "./pages/ProductsDetailsDescription/ProductsDetailsDescription";
 import { Scroll } from "./components/Scroll/Scroll";
 
@@ -27,7 +26,6 @@ function App() {
   return (<>
       <Scroll/>
     <Routes>
-      <Route path="/t" element={<T />} />
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
       <Route path="/Wishlist" element={<Wishlist />} />
@@ -49,7 +47,7 @@ function App() {
       <Route path="/single-blog" element={<SingleBlog />} />
       <Route path="/checkout" element={<Checkout />} />
       <Route
-        path="/product-details"
+        path="/product-details/:idp"
         element={<ProductsDetailsDescription />}
       />
       <Route path="*" element={<ErrorPage />} />

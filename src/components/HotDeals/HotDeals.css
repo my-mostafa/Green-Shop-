@@ -1,104 +1,309 @@
+/* =============================================
+   استایل‌های اصلی (دسکتاپ بالای ۱۳۴۰ پیکسل)
+============================================= */
 .HotDealsup {
   background-color: #F7F7F7;
   padding-top: 60px;
   padding-bottom: 60px;
 }
 
-
-
 .productcardb:hover .customiconbrect {
   fill: #00B207;
-
 }
-.productcardb:hover .customiconbpath{
+.productcardb:hover .customiconbpath {
   fill: #ffffff;
 }
+.productcardb:hover {
+  border-color: #2C742F;
+  box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
+}
 
-  
-  .productcardb:hover{
-    border-color: #2C742F;
-    box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
-    
-  }
-  .productcardb:hover button {
-      color: #ffffff;
-      background-color:#00B207;
-
-  }
-  .productcardb:hover button span{
-      color: #ffffff;
-
-  }
-  .productcardb:hover button path{
-    stroke: #ffffff;
-  }
-
-
-  
 .customiconb {
-   cursor: pointer;
+  cursor: pointer;
 }
 
 .productupcard {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   will-change: transform;
 }
-.productupcard:hover {
-  transform: scale(1.010);
-  z-index: 10;
-}
 
 .productcard {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.productupcard:hover .productcard {
-  border-color: #2C742F;
-  box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
-}
-
-.productupcard:hover .productname {
-  color: #2C742F;
-  
-}
-
-.productupcard:hover .bgcolorico {
-  fill: #00B207;
-  cursor: pointer;
-}
-
-.productupcard:hover .icobox path {
-  stroke: #ffffff;
-}
-
-
 .customiconwrapper {
-position: absolute;
-top: 12px;
-right: 12px;
-display: flex;
-flex-direction: column;
-gap: 10px;
-opacity: 0;
-transform: translateX(20px);
-transition: all 0.4s ease;
-z-index: 12;
-}
-
-.productcard:hover .customiconwrapper {
-opacity: 1;
-transform: translateX(0);
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.4s ease;
+  z-index: 12;
 }
 
 .customicon {
-width: 36px;
-height: 36px;
-background: white;
-border-radius: 50%;
-box-shadow: 0px 1px 4px rgba(219, 219, 219, 0.1);
-display: flex;
-align-items: center;
-justify-content: center;
-cursor: pointer;
+  width: 36px;
+  height: 36px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0px 1px 4px rgba(219, 219, 219, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
+/* =============================================
+   افکت‌های هاور فقط برای دستگاه‌های دارای هاور
+   (دسکتاپ و لپ‌تاپ)
+============================================= */
+@media (hover: hover) {
+  .productupcard:hover {
+    transform: scale(1.010);
+    z-index: 10;
+  }
+
+  .productupcard:hover .productcard {
+    border-color: #2C742F;
+    box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
+  }
+
+  .productupcard:hover .productname {
+    color: #2C742F;
+  }
+
+  .productupcard:hover .bgcolorico {
+    fill: #00B207;
+    cursor: pointer;
+  }
+
+  .productupcard:hover .icobox path {
+    stroke: #ffffff;
+  }
+
+  .productcard:hover .customiconwrapper {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .productcardb:hover .customiconbrect {
+    fill: #00B207;
+  }
+  .productcardb:hover .customiconbpath {
+    fill: #ffffff;
+  }
+  .productcardb:hover {
+    border-color: #2C742F;
+    box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
+  }
+  .productcardb:hover .customiconwrapper {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =============================================
+   افکت‌های لمس/کلیک برای دستگاه‌های بدون هاور
+   (موبایل و تبلت)
+============================================= */
+@media (hover: none) {
+  .productupcard:active {
+    transform: scale(1.010);
+    z-index: 10;
+  }
+
+  .productupcard:active .productcard {
+    border-color: #2C742F;
+    box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
+  }
+
+  .productupcard:active .productname {
+    color: #2C742F;
+  }
+
+  .productupcard:active .bgcolorico {
+    fill: #00B207;
+    cursor: pointer;
+  }
+
+  .productupcard:active .icobox path {
+    stroke: #ffffff;
+  }
+
+  .productcardb:active {
+    border-color: #2C742F;
+    box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
+  }
+}
+
+/* =============================================
+   ریسپانسیو برای عرض‌های کمتر از ۱۳۴۰ پیکسل
+   کارت بزرگ کاملاً حذف می‌شود
+============================================= */
+@media (max-width: 1339px) {
+  /* حذف کامل کارت بزرگ دسکتاپ */
+  .bigcard-desktop {
+    display: none !important;
+  }
+
+  .hotdeals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .productcard {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .productimage {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .customiconwrapper {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    top: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+
+  .customicon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .customicon svg {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .productname {
+    font-size: 14px !important;
+  }
+
+  .cart-icon {
+    width: 32px !important;
+    height: 32px !important;
+    margin-top: -6px !important;
+  }
+}
+
+/* =============================================
+   تغییر تعداد ستون در بازه‌های مختلف
+============================================= */
+@media (min-width: 640px) and (max-width: 1339px) {
+  .hotdeals-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1339px) {
+  .hotdeals-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+/* مخفی کردن آیتم‌های اضافی (بعد از ۸ کارت کوچک)
+   توجه: چون کارت بزرگ حذف شده، ایندکس‌ها از ۲ شروع می‌شوند */
+@media (min-width: 768px) and (max-width: 1339px) {
+  .hotdeals-grid > .productupcard:nth-child(n+10) {
+    display: none !important;
+  }
+}
+
+/* =============================================
+   حالت افقی زیر ۷۶۸ پیکسل (مثل دیجی‌کالا)
+============================================= */
+@media (max-width: 767px) {
+  .hotdeals-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    grid-template-columns: none !important;
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 0 !important;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hotdeals-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .hotdeals-grid {
+    scrollbar-width: none;
+  }
+
+  .productupcard {
+    flex: 0 0 auto !important;
+    width: 180px !important;
+    scroll-snap-align: start;
+  }
+
+  .productcard {
+    width: 180px !important;
+    height: auto !important;
+  }
+
+  .productimage {
+    padding: 8px !important;
+  }
+
+  .customiconwrapper {
+    top: 20px !important;
+    right: 6px !important;
+    gap: 4px !important;
+  }
+
+  .customicon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .productname {
+    font-size: 12px !important;
+  }
+
+  .cart-icon {
+    width: 26px !important;
+    height: 26px !important;
+    margin-top: -3px !important;
+  }
+
+  .productcard > div:last-child {
+    padding: 8px !important;
+  }
+
+  /* مخفی کردن آیکون چشم در موبایل */
+  .customiconwrapper .customicon:nth-child(2) {
+    display: none;
+  }
+}
+
+/* =============================================
+   موبایل کوچک
+============================================= */
+@media (max-width: 639px) {
+  .cart-icon {
+    width: 28px !important;
+    height: 28px !important;
+    margin-top: -4px !important;
+  }
+}
+
+/* =============================================
+   رفع مشکل محو شدن لبه‌ها هنگام هاور
+============================================= */
+@media (hover: hover) and (max-width: 1339px) {
+  .hotdeals-grid:has(.productupcard:hover) {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}

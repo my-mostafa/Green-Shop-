@@ -1,6 +1,14 @@
 .imgsectionShop {
-    background-image:url(../../../public/images/DiscountBannarShop.png);
+    background-image: url('/images/DiscountBannarShop.png');
     background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
     border-radius: 8px;
-
-}
+  }
+  
+  /* موبایل */
+  @media (max-width: 767px) {
+    .imgsectionShop {
+      background-position: 70% center;
+    }
+  }

@@ -1,43 +1,24 @@
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { removeItem } from "../../redux/wishlistSlice";
+import { addItem } from "../../redux/cartSlice";
+import { Link } from "react-router-dom";
 
 const WishlistMain = () => {
-  const initialProducts = [
-    {
-      id: 1,
-      name: "Green Capsicum",
-      price: 14.99,
-      oldPrice: 20.99,
-      inStock: true,
-      image: "../../../public/images/Wishlist.png",
-    },
-    {
-      id: 2,
-      name: "Chinese Cabbage",
-      price: 45.0,
-      oldPrice: null,
-      inStock: true,
-      image: "../../../public/images/Wishlist1.png",
-    },
-    {
-      id: 3,
-      name: "Fresh Sujapuri Mango",
-      price: 9.0,
-      oldPrice: null,
-      inStock: false,
-      image: "../../../public/images/Wishlist2.png",
-      // image: "https://i.ibb.co/bQkymQc/mango.png",
-    },
-  ];
+  const dispatch = useDispatch();
+  const wishlist = useSelector((state) => state.wishlist.items);
+  const cartItems = useSelector((state) => state.cart.items);
 
-  const [products, setProducts] = useState(initialProducts);
+  const [products, setProducts] = useState(wishlist);
   const [removingId, setRemovingId] = useState(null);
 
   const handleDelete = (id) => {
-    setRemovingId(id);
+    dispatch(removeItem(id));
+    setRemovingId(id.id);
     setTimeout(() => {
-      setProducts(products.filter((product) => product.id !== id));
+      setProducts(products.filter((product) => product.id !== id.id));
       setRemovingId(null);
-    }, 300); // مدت زمان انیمیشن
+    }, 300);
   };
 
   return (
@@ -59,102 +40,119 @@ const WishlistMain = () => {
 
         {/* Products */}
         {products.length > 0 ? (
-          products.map((item) => (
-            <div
-              key={item.id}
-              className={`grid grid-cols-4 items-center px-6 py-4 border-b last:border-b-0 transform transition-all duration-300 ${
-                removingId === item.id ? "opacity-0 scale-90" : "opacity-100 scale-100"
-              }`}
-            >
-              {/* Product */}
-              <div className="flex items-center gap-3">
-                <img src={item.image} alt={item.name} className="w-[100px] h-[100px]" />
-                <span className="text-[16px] font-normal text-gray-900">
-                  {item.name}
-                </span>
-              </div>
+          products.map((item) => {
+            const isInCart = cartItems.some((cartItem) => cartItem.id === item.id);
+            const isOutOfStock = item.inStock; // true = Out of Stock
 
-              {/* Price */}
-              <div className="text-[16px] font-medium text-gray-900">
-                ${item.price.toFixed(2)}{" "}
-                {item.oldPrice && (
-                  <span className="text-[16px] font-normal text-gray-400 line-through ml-1">
-                    ${item.oldPrice.toFixed(2)}
+            return (
+              <div
+                key={item.id}
+                className={`grid grid-cols-4 items-center px-6 py-4 border-b last:border-b-0 transform transition-all duration-300 ${
+                  removingId === item.id
+                    ? "opacity-0 scale-90"
+                    : "opacity-100 scale-100"
+                }`}
+              >
+                {/* Product */}
+                <div className="flex items-center gap-3">
+                  <img
+                    src={item.src}
+                    alt={item.name}
+                    className="w-[100px] h-[100px]"
+                  />
+                  <span className="text-[16px] font-normal text-gray-900">
+                    {item.name}
                   </span>
-                )}
-              </div>
+                </div>
 
-              {/* Stock */}
-              <div>
-                {item.inStock ? (
-                  <span className="px-3 py-1 rounded-md bg-green-100 text-green-700 text-sm">
-                    In Stock
-                  </span>
-                ) : (
-                  <span className="px-3 py-1 rounded-md bg-red-100 text-red-500 text-sm">
-                    Out of Stock
-                  </span>
-                )}
-              </div>
+                {/* Price */}
+                <div className="text-[16px] font-medium text-gray-900">
+                  {item.price}
+                </div>
 
-              {/* Actions */}
-              <div className="flex items-center justify-end gap-3">
-                <button
-                  className={`px-4 py-2 rounded-full text-sm font-semibold ${
-                    item.inStock
-                      ? "bg-[#00B207] text-white"
-                      : "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  }`}
-                >
-                  Add to Cart
-                </button>
+                {/* Stock */}
+                <div>
+                  {!item.inStock ? (
+                    <span className="px-3 py-1 rounded-md bg-green-100 text-green-700 text-sm">
+                      In Stock
+                    </span>
+                  ) : (
+                    <span className="px-3 py-1 rounded-md bg-red-100 text-red-500 text-sm">
+                      Out of Stock
+                    </span>
+                  )}
+                </div>
 
-                {/* Delete Button */}
-                <button
-                  className="w-6 h-6"
-                  onClick={() => handleDelete(item.id)}
-                >
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
+                {/* Actions */}
+                <div className="flex items-center justify-end gap-3">
+                  <button
+                    disabled={isOutOfStock || isInCart}
+                    onClick={() => dispatch(addItem(item))}
+                    className={`px-4 py-2  rounded-full text-sm font-semibold ${
+                      isOutOfStock || isInCart
+                        ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                        : "bg-[#00B207] cursor-pointer text-white hover:bg-green-600"
+                    }`}
                   >
-                    <g clipPath="url(#clip0_2585_6078)">
-                      <path
-                        d="M12 23C18.0748 23 23 18.0748 23 12C23 5.92525 18.0748 1 12 1C5.92525 1 1 5.92525 1 12C1 18.0748 5.92525 23 12 23Z"
-                        stroke="#CCCCCC"
-                        strokeMiterlimit="10"
-                      />
-                      <path
-                        d="M16 8L8 16"
-                        stroke="#666666"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M16 16L8 8"
-                        stroke="#666666"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </g>
-                    <defs>
-                      <clipPath id="clip0_2585_6078">
-                        <rect width="24" height="24" fill="white" />
-                      </clipPath>
-                    </defs>
-                  </svg>
-                </button>
+                    {isInCart ? "In Cart" : "Add to Cart"}
+                  </button>
+
+                  {/* Delete Button */}
+                  <button
+                    className="w-6 h-6 cursor-pointer"
+                    onClick={() => handleDelete(item)}
+                  >
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g clipPath="url(#clip0_2585_6078)">
+                        <path
+                          d="M12 23C18.0748 23 23 18.0748 23 12C23 5.92525 18.0748 1 12 1C5.92525 1 1 5.92525 1 12C1 18.0748 5.92525 23 12 23Z"
+                          stroke="#CCCCCC"
+                          strokeMiterlimit="10"
+                        />
+                        <path
+                          d="M16 8L8 16"
+                          stroke="#666666"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M16 16L8 8"
+                          stroke="#666666"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_2585_6078">
+                          <rect width="24" height="24" fill="white" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                  </button>
+                </div>
               </div>
-            </div>
-          ))
+            );
+          })
         ) : (
-          <div className="flex items-center justify-center h-[270px] text-gray-400 text-lg">
-            Your wishlist is empty.
+          <div>
+            <div className="flex items-center justify-center h-[270px] text-gray-400 text-lg">
+              Your wishlist is empty.
+            </div>
+            <div className="flex items-center justify-center mb-5">
+              <Link to="/Shop">
+                <button className="bg-[#00B207] w-[168px] h-[45px] cursor-pointer text-white text-sm font-semibold px-4 py-2 rounded-full">
+                  Return to shop
+                </button>
+              </Link>
+            </div>
           </div>
         )}
       </div>

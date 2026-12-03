@@ -1,21 +1,26 @@
 .imgsection1 {
-    background-image:url(../../../public/images/Rectangle54.png);
+    background-image: url(../../../public/images/Rectangle54.png);
     background-repeat: no-repeat;
-
 }
 .imgsection2 {
-    background-image:url(../../../public/images/Rectangle541.png);
+    background-image: url(../../../public/images/Rectangle541.png);
     background-repeat: no-repeat;
-
 }
 .imgsection3 {
-    background-image:url(../../../public/images/Rectangle542.png);
+    background-image: url(../../../public/images/Rectangle542.png);
     background-repeat: no-repeat;
+}
 
+/* فقط برای موبایل و تبلت */
+@media (max-width: 1299px) {
+    .imgsection1,
+    .imgsection2,
+    .imgsection3 {
+        background-size: cover;
+        background-position: center;
+    }
 }
 
 .ffer {
     color: #FCC900;
 }
-
-

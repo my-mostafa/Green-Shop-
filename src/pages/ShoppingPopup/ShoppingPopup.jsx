@@ -1,28 +1,13 @@
-
-// // راهنمایی : 
-// خب ماکه دکمه باز کردن مودال رو گذاشتیم توی هدر زیر مجموعه هدر مین 
-// چه طوری ؟ اومدم همین کامپوننت رو ایمپورت کردم و اون قسمتی که میخوام با لیکی روش پاپ اپ باز بشه رو دادم قرار دادم به عنوان ورودی پراپس تریگرر 
-// برو ببین متوجه میشی 
-
-// نکته 2 : برا استفاده برای باکس محصول بیا پراپس  autoOpen={true} هم بهش بده 
-// این کاری که میکنه اینه که 5 ثانیه بعد ار کیلیک بسته میشه پاپ اپ 
-
-// -----------------------------------------
-//  مثال 
-// استفاده در هر کامپوننتی که دکمه باز کردن پاپ اپ وجود داره 
-
-//  <ShoppingPopup
-//   trigger={<button>Open Cart</button>} من svg دادم به جای این دکمه 
-//   autoOpen={true} // اگر میخوای 5 ثانیه بعد باز شدن بسته شه 
-
-// />
+import { useSelector, useDispatch } from "react-redux";      
+import { removeItem } from "../../redux/cartSlice";                     
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ReactDOM from "react-dom";
+import { useRef } from "react";
+import { Link } from "react-router-dom";
 
-// آیکون حذف محصول
 const RemoveIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <svg className="cursor-pointer" width="24" height="24" viewBox="0 0 24 24" fill="none">
     <path
       d="M12 23C18.0748 23 23 18.0748 23 12C23 5.92525 18.0748 1 12 1C5.92525 1 1 5.92525 1 12C1 18.0748 5.92525 23 12 23Z"
       stroke="#CCCCCC"
@@ -45,9 +30,8 @@ const RemoveIcon = () => (
   </svg>
 );
 
-// آیکون بستن پاپ‌آپ
 const CloseIcon = () => (
-  <svg width="25" height="25" viewBox="0 0 25 25" fill="none">
+  <svg className="cursor-pointer" width="25" height="25" viewBox="0 0 25 25" fill="none">
     <path
       d="M18.75 6.25L6.25 18.75"
       stroke="#1A1A1A"
@@ -65,39 +49,38 @@ const CloseIcon = () => (
   </svg>
 );
 
-const ShoppingPopup = ({ trigger, autoOpen = false }) => {
-  const [open, setOpen] = useState(false);
+const ShoppingPopup = ({ trigger, openTrigger = 0 }) => {
 
-  // محصولات تستی
-  const [cartItems, setCartItems] = useState([
-    {
-      id: 1,
-      name: "Fresh Indian Orange",
-      weight: "1 Kg",
-      price: 12.0,
-      image: "../../../public/images/Rectangle5.png",
-    },
-    {
-      id: 2,
-      name: "Green Apple",
-      weight: "1 Kg",
-      price: 14.0,
-      image: "../../../public/images/Rectangle51.png",
-    },
-  ]);
-
-  const total = cartItems.reduce((sum, item) => sum + item.price, 0);
-
-  // حذف محصول
-  const removeItem = (id) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id));
+  const getPriceNumber = (price) => {
+    if (typeof price === 'number') return price;
+    if (typeof price === 'string') {
+      const cleaned = price.replace(/[^0-9.]/g, '');
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : num;
+    }
+    return 0;
   };
 
-  // جلوگیری از جابه‌جایی صفحه هنگام باز بودن پاپ‌آپ
+  const [open, setOpen] = useState(false);
+  const prevTriggerRef = useRef(openTrigger);
+  const timerRef = useRef(null);
+  const [isHovering, setIsHovering] = useState(false);
+
+  const dispatch = useDispatch();
+  const cartItems = useSelector((state) => state.cart.items);
+
+  const total = cartItems.reduce(
+    (sum, item) => sum + getPriceNumber(item.price) * (item.quantity || 1),
+    0
+  );
+
+  const handleRemoveItem = (id) => {
+    dispatch(removeItem({ id }));
+  };
+
   useEffect(() => {
     if (open) {
-      const scrollBarWidth =
-        window.innerWidth - document.documentElement.clientWidth;
+      const scrollBarWidth = window.innerWidth - document.documentElement.clientWidth;
       document.body.style.overflow = "hidden";
       document.body.style.paddingRight = `${scrollBarWidth}px`;
     } else {
@@ -106,19 +89,24 @@ const ShoppingPopup = ({ trigger, autoOpen = false }) => {
     }
   }, [open]);
 
-  // باز شدن خودکار با autoOpen
   useEffect(() => {
-    if (autoOpen) {
+    if (openTrigger !== prevTriggerRef.current) {
       setOpen(true);
-      const timer = setTimeout(() => setOpen(false), 5000);
-      return () => clearTimeout(timer);
+      timerRef.current = setTimeout(() => setOpen(false), 2000);
+      prevTriggerRef.current = openTrigger;
+      return () => clearTimeout(timerRef.current);
     }
-  }, [autoOpen]);
+  }, [openTrigger]);
 
-  // محتوای پاپ‌آپ
+  useEffect(() => {
+    if (isHovering && timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, [isHovering]);
+
   const popupContent = (
     <>
-      {/* بک دراپ */}
       {open && (
         <div
           onClick={() => setOpen(false)}
@@ -126,11 +114,12 @@ const ShoppingPopup = ({ trigger, autoOpen = false }) => {
         />
       )}
 
-      {/* Drawer */}
       <div
         className={`fixed top-0 right-0 h-full flex flex-col justify-between w-[456px] p-[20px] bg-white shadow-lg z-[100] transform transition-transform duration-300 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => setIsHovering(false)}
       >
         {/* Header */}
         <div className="flex justify-between items-center px-4 py-3">
@@ -159,7 +148,7 @@ const ShoppingPopup = ({ trigger, autoOpen = false }) => {
                 }`}
               >
                 <img
-                  src={item.image}
+                  src={item.src}
                   alt={item.name}
                   className="w-[120px] h-[100px] object-contain"
                 />
@@ -167,24 +156,23 @@ const ShoppingPopup = ({ trigger, autoOpen = false }) => {
                   <p className="text-[14px] text-gray-900 font-normal">
                     {item.name}
                   </p>
-                  <div className="flex">
+                  <div className="flex items-center">
                     <p className="text-[14px] text-gray-500 font-normal">
                       {item.weight}
                     </p>
-                    <span className="mt-2 mx-1">
-                      <svg width="7" height="8" viewBox="0 0 7 8" fill="none">
-                        <path
-                          d="M5.082 8L3.262 5.144L1.512 8H0.182L2.66 4.192L0.182 0.327999H1.624L3.444 3.17L5.18 0.327999H6.51L4.046 4.122L6.524 8H5.082Z"
-                          fill="#808080"
-                        />
-                      </svg>
-                    </span>
+                    {/* فقط برای تعداد بیشتر از ۱ نمایش دهد */}
+                    {item.quantity > 1 && (
+                      <span className="text-[14px] text-gray-500 font-normal mx-1">
+                        x{item.quantity}
+                      </span>
+                    )}
+                   
                     <p className="text-[14px] text-gray-900 font-semibold">
-                      {item.price.toFixed(2)}
+                      ${getPriceNumber(item.price).toFixed(2)}
                     </p>
                   </div>
                 </div>
-                <button onClick={() => removeItem(item.id)}>
+                <button onClick={() => handleRemoveItem(item.id)}>
                   <RemoveIcon />
                 </button>
               </motion.div>
@@ -200,14 +188,18 @@ const ShoppingPopup = ({ trigger, autoOpen = false }) => {
         <div className="p-4">
           <div className="flex justify-between mb-4 text-[14px] text-gray-900">
             <span className="font-normal">{cartItems.length} Product</span>
-            <span className="font-semibold">${total.toFixed(2)}</span>
+            <span className="font-semibold">
+              ${total.toFixed(2)}
+            </span>
           </div>
           <button className="w-full h-[45px] rounded-full bg-[#00B207] text-white font-medium mb-3">
             Checkout
           </button>
-          <button className="w-full h-[45px] rounded-full bg-gray-100 text-[#00B207] font-medium">
+         <Link to="/shopping-cart">
+         <button className="w-full cursor-pointer h-[45px] rounded-full bg-gray-100 text-[#00B207] font-medium">
             Go To Cart
           </button>
+         </Link>
         </div>
       </div>
     </>
@@ -215,14 +207,10 @@ const ShoppingPopup = ({ trigger, autoOpen = false }) => {
 
   return (
     <>
-      {/* دکمه باز کردن */}
       {trigger && <div onClick={() => setOpen(true)}>{trigger}</div>}
-
-      {/* پاپ‌آپ همیشه در body رندر میشه */}
       {ReactDOM.createPortal(popupContent, document.body)}
     </>
   );
 };
 
 export default ShoppingPopup;
-

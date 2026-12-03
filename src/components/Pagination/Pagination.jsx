@@ -30,10 +30,10 @@ const Pagination = ({ totalPages, currentPage, onPageChange }) => {
       <button
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className={`w-9 h-9 flex items-center justify-center rounded-full text-base font-medium 
+        className={`w-9 h-9 flex items-center  justify-center rounded-full text-base font-medium 
           ${currentPage === 1 
             ? "bg-gray-100 cursor-not-allowed" 
-            : "bg-white border border-gray-300 hover:bg-gray-100"}`}
+            : "bg-white border cursor-pointer border-gray-300 hover:bg-gray-100"}`}
       >
         {/* Left Arrow SVG */}
         <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +54,7 @@ const Pagination = ({ totalPages, currentPage, onPageChange }) => {
           <button
             key={`page-${p}`}
             onClick={() => handlePageChange(p)}
-            className={`w-9 h-9 flex items-center justify-center rounded-full text-base font-medium 
+            className={`w-9 h-9 flex cursor-pointer items-center justify-center rounded-full text-base font-medium 
               ${currentPage === p
                 ? "bg-[#00B207] text-white"
                 : "bg-white hover:bg-gray-100"}`}
@@ -68,10 +68,10 @@ const Pagination = ({ totalPages, currentPage, onPageChange }) => {
       <button
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className={`w-9 h-9 flex items-center justify-center rounded-full text-base font-medium 
+        className={`w-9 h-9  flex items-center justify-center rounded-full text-base font-medium 
           ${currentPage === totalPages 
             ? "bg-gray-100 cursor-not-allowed" 
-            : "bg-white border border-gray-300 hover:bg-gray-100"}`}
+            : "bg-white border cursor-pointer border-gray-300 hover:bg-gray-100"}`}
       >
         {/* Right Arrow SVG */}
         <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">

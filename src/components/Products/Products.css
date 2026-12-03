@@ -1,37 +1,17 @@
-.productupcard {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    will-change: transform;
-  }
-  .productupcard:hover {
-    transform: scale(1.010);
-    z-index: 10;
-  }
-  
-  .productcard {
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  
-  .productupcard:hover .productcard {
-    border-color: #2C742F;
-    box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
-  }
-  
-  .productupcard:hover .productname {
-    color: #2C742F;
-    
-  }
-  
-  .productupcard:hover .bgcolorico {
-    fill: #00B207;
-    cursor: pointer;
-  }
-  
-  .productupcard:hover .icobox path {
-    stroke: #ffffff;
-  }
-  
 
-.customiconwrapper {
+/* =============================================
+   استایل‌های اصلی (دسکتاپ بالای ۱۳۴۰ پیکسل)
+============================================= */
+.prtdstproductupcard {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.prtdstproductcard {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prtdstcustomiconwrapper {
   position: absolute;
   top: 12px;
   right: 12px;
@@ -44,12 +24,7 @@
   z-index: 12;
 }
 
-.productcard:hover .customiconwrapper {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.customicon {
+.prtdstcustomicon {
   width: 36px;
   height: 36px;
   background: white;
@@ -59,4 +34,237 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+/* =============================================
+   افکت‌های هاور فقط برای دستگاه‌های دارای هاور
+   (دسکتاپ و لپ‌تاپ)
+============================================= */
+@media (hover: hover) {
+  .prtdstproductupcard:hover {
+    transform: scale(1.010);
+    z-index: 10;
+  }
+
+  .prtdstproductupcard:hover .prtdstproductcard {
+    border-color: #2C742F;
+    box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
+  }
+
+  .prtdstproductupcard:hover .prtdstproductname {
+    color: #2C742F;
+  }
+
+  .prtdstproductupcard:hover .prtdstbgcolorico {
+    fill: #00B207;
+    cursor: pointer;
+  }
+
+  .prtdstproductupcard:hover .prtdsticobox path {
+    stroke: #ffffff;
+  }
+
+  .prtdstproductcard:hover .prtdstcustomiconwrapper {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =============================================
+   افکت‌های لمس/کلیک برای دستگاه‌های بدون هاور
+   (موبایل و تبلت)
+============================================= */
+@media (hover: none) {
+  .prtdstproductupcard:active {
+    transform: scale(1.010);
+  }
+
+  .prtdstproductupcard:active .prtdstproductcard {
+    border-color: #2C742F;
+    box-shadow: 0px 0px 12px 0px rgba(32, 181, 38, 0.32);
+  }
+
+  .prtdstproductupcard:active .prtdstproductname {
+    color: #2C742F;
+  }
+
+  .prtdstproductupcard:active .prtdstbgcolorico {
+    fill: #00B207;
+  }
+
+  .prtdstproductupcard:active .prtdsticobox path {
+    stroke: #ffffff;
+  }
+}
+
+/* =============================================
+   ریسپانسیو فقط برای عرض‌های کمتر از ۱۳۴۰ پیکسل
+============================================= */
+@media (max-width: 1339px) {
+  .prtdstproducts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .prtdstproductcard {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .prtdstcustomiconwrapper {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    top: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+
+  .prtdstcustomicon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .prtdstcustomicon svg {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .prtdstproductimage {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .prtdstproductname {
+    font-size: 12px !important;
+  }
+
+  .prtdstcart-icon {
+    width: 32px !important;
+    height: 32px !important;
+    margin-top: -6px !important;
+  }
+}
+
+/* از ۶۴۰ پیکسل تا ۱۳۳۹ پیکسل → ۳ ستون */
+@media (min-width: 640px) and (max-width: 1339px) {
+  .prtdstproducts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* از ۷۶۸ پیکسل تا ۱۳۳۹ پیکسل → ۴ ستون */
+@media (min-width: 768px) and (max-width: 1339px) {
+  .prtdstproducts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+/* از ۱۰۲۴ پیکسل تا ۱۳۳۹ پیکسل → ۴ ستون */
+@media (min-width: 1024px) and (max-width: 1339px) {
+  .prtdstproducts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+/* موبایل‌های کوچک */
+@media (max-width: 639px) {
+  .prtdstcart-icon {
+    width: 28px !important;
+    height: 28px !important;
+    margin-top: -4px !important;
+  }
+}
+
+/* =============================================
+   حالت افقی زیر ۷۶۸ پیکسل (مثل دیجی‌کالا)
+============================================= */
+@media (max-width: 767px) {
+  .prtdstproducts-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    grid-template-columns: none !important;
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 0 !important;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prtdstproducts-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .prtdstproducts-grid {
+    scrollbar-width: none;
+  }
+
+  .prtdstproductupcard {
+    flex: 0 0 auto !important;
+    width: 180px !important;
+    scroll-snap-align: start;
+  }
+
+  .prtdstproductcard {
+    width: 180px !important;
+    height: auto !important;
+  }
+
+  .prtdstproductimage {
+    padding: 8px !important;
+  }
+
+  .prtdstcustomiconwrapper {
+    top: 20px !important;
+    right: 6px !important;
+    gap: 4px !important;
+  }
+
+  .prtdstcustomicon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .prtdstproductname {
+    font-size: 12px !important;
+  }
+
+  .prtdstcart-icon {
+    width: 26px !important;
+    height: 26px !important;
+    margin-top: -3px !important;
+  }
+
+  .prtdstproductcard > div:last-child {
+    padding: 8px !important;
+  }
+
+  /* مخفی کردن آیکون چشم در موبایل (فقط چشم، نه قلب) */
+  .prtdstcustomiconwrapper .prtdstcustomicon:nth-child(2) {
+    display: none;
+  }
+}
+
+/* =============================================
+   رفع مشکل محو شدن لبه‌ها هنگام هاور در حالت ریسپانسیو
+   فقط برای دستگاه‌های دارای هاور
+============================================= */
+@media (hover: hover) and (max-width: 1339px) {
+  .prtdstproducts-grid:has(.prtdstproductupcard:hover) {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
+
+/* =============================================
+   فقط در بازه ۷۶۸ تا ۱۳۳۹ پیکسل:
+   حداکثر ۸ محصول (۲ ردیف ۴ ستونه) نمایش بده
+   و محصول نهم به بعد را مخفی کن
+============================================= */
+@media (min-width: 768px) and (max-width: 1339px) {
+  .prtdstproducts-grid > .prtdstproductupcard:nth-child(n+9) {
+    display: none !important;
+  }
 }

@@ -214,13 +214,37 @@ strokeLinejoin="round"
 <div className="col-span-2">
 <div className="flex justify-between mt-8">
 <div className="flex items-center justify-center gap-1 "> <span className="font-normal text-sm text-gray-500">Sort by:</span> 
-<Filter
+
+
+
+
+
+
+
+
+
+
+
+{/* //فیلتر رو کامنت کن مشکل حل میشه  */}
+
+
+
+
+
+
+
+
+
+
+{/* <Filter
         
         font = "font-normal ms-1"
         placeholder="Latest"
         // options={}
         // onSelect={}
-         /></div>
+         /> */}
+         
+         </div>
          <div className='text-[14px] font-medium whitespace-nowrap'>
         54 <span className='font-normal text-gray-500'>Results found.</span>
       </div>

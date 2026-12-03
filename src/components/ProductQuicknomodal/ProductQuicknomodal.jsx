@@ -1,43 +1,50 @@
 import { useState, useRef, useEffect } from "react";
 import StarIcon from "../StarIcon/StarIcon";
+import { useDispatch, useSelector } from "react-redux";
+import { toggleWishlist } from "../../redux/wishlistSlice";
+import { toggleCart, incrementQuantity, decrementQuantity, addItem } from "../../redux/cartSlice"; // addItem رو هم اضافه کن
+
 import "./ProductQuicknomodal.css"
 
-const ProductQuicknomodal = () => {
-  const [quantity, setQuantity] = useState(1);
+const ProductQuicknomodal = ({pro}) => {
+  const dispatch = useDispatch();
+const cart = useSelector(state => state.cart.items);
+
+// پیدا کردن این محصول در سبد
+const cartItem = cart.find(item => item.id === pro.id);
+
+// اگر در سبد بود تعداد واقعی، در غیر این صورت ۰
+const quantity = cartItem ? cartItem.quantity : 0;
   const [activeIndex, setActiveIndex] = useState(0);
 
   const scrollRef = useRef(null);
   const [canScrollUp, setCanScrollUp] = useState(false);
   const [canScrollDown, setCanScrollDown] = useState(false);
 
-  const product = {
-    name: "Chinese Cabbage",
-    price: 17.28,
-    oldPrice: 48.0,
-    discount: 64,
-    rating: 5,
-    sku: "251594",
-    brand: "Freshly",
-    images: [
-      "/images/dProductImage1.png",
-      "/images/dProductImage1.png",
-      "/images/dProductImage3.png",
-      "/images/dProductImage1.png",
-      "/images/dProductImage1.png",
-      "/images/dProductImage1.png",
-      "/images/dProductImage1.png",
-      "/images/dProductImage1.png",
-      "/images/dProductImage3.png",
-      "/images/dProductImage3.png",
-      "/images/dProductImage3.png",
-      "/images/dProductImage2.png",
-      "/images/dProductImage2.png",
-      "/images/dProductImage2.png",
-    ],
-    description:
-      "Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.",
-    tags: ["Vegetables", "Healthy", "Chinese", "Cabbage", "Green Cabbage"],
+  const wishlist = useSelector(state => state.wishlist.items);
+  const handleIncrease = () => {
+    if (cartItem) {
+      // اگر محصول در سبد هست، یکی به تعدادش اضافه کن
+      dispatch(incrementQuantity(pro.id));
+    } else {
+      // اگر در سبد نیست، با تعداد ۱ اضافه کن
+      dispatch(addItem({
+        id: pro.id,
+        src: activeImage,
+        name: pro.name,
+        price: pro.price,
+      }));
+    }
   };
+  
+  const handleDecrease = () => {
+    if (cartItem && cartItem.quantity > 1) {
+      // اگر بیشتر از یکی بود، یکی کم کن
+      dispatch(decrementQuantity(pro.id));
+    } 
+  };
+
+  const product = pro
 
   const activeImage = product.images[activeIndex];
 
@@ -234,17 +241,22 @@ const ProductQuicknomodal = () => {
 
           <div className="flex items-center gap-5 mt-3 borderdpromodalline">
 {/* Quantity Selector */}
-<div className="flex items-center border border-gray-200 rounded-full p-2  ">
+<div className="flex items-center border border-gray-200 rounded-full p-2">
   <button
-    onClick={() => setQuantity(quantity > 1 ? quantity - 1 : 1)}
-    className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 transition"
+    onClick={handleDecrease}
+    disabled={!cartItem || quantity <= 1}
+    className={`w-8 h-8 flex items-center justify-center rounded-full transition ${
+      !cartItem || quantity <= 1
+        ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+        : "bg-gray-100 text-gray-600 cursor-pointer"
+    }`}
   >
     -
   </button>
   <span className="w-8 text-center font-medium">{quantity}</span>
   <button
-    onClick={() => setQuantity(quantity + 1)}
-    className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 transition"
+    onClick={handleIncrease}
+    className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 cursor-pointer transition"
   >
     +
   </button>
@@ -252,42 +264,82 @@ const ProductQuicknomodal = () => {
 
 {/* Add to Cart Button */}
 <div className="customiconb">
-  <button className="w-[371px] h-[45px] font-poppins font-semibold bg-[#00B207] rounded-full flex items-center justify-center">
-    <span className="font-poppins text-white font-semibold text-[14px] flex items-center">
-      Add to Cart
-      <svg
-        className="inline ms-1"
-        width="15"
-        height="15"
-        viewBox="0 0 18 17"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M5.66667 6.83333H3.16667L1.5 16H16.5L14.8333 6.83333H12.3333M5.66667 6.83333V4.33333C5.66667 2.49239 7.15905 1 9 1V1C10.8409 1 12.3333 2.49238 12.3333 4.33333V6.83333M5.66667 6.83333H12.3333M5.66667 6.83333V9.33333M12.3333 6.83333V9.33333"
-          stroke="white"
-          strokeWidth="1.3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </span>
-  </button>
+<button
+  onClick={() =>
+    dispatch(
+      toggleCart({
+        id: pro.id,
+        src: activeImage,
+        name: pro.name,
+        price: pro.price,
+      })
+    )
+  }
+  style={{ cursor: "pointer" }}
+  className={`cursor-pointer w-[371px] h-[45px] font-poppins font-semibold rounded-full flex items-center justify-center ${
+    cart.some((item) => item.id === pro.id)
+      ? "bg-[#00B207] text-white"
+      : "bg-gray-100 text-gray-900"
+  }`}
+>
+  <span className="font-poppins font-semibold text-[14px] flex items-center">
+    Add to Cart
+    <svg
+      className="inline ms-1"
+      width="15"
+      height="15"
+      viewBox="0 0 18 17"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5.66667 6.83333H3.16667L1.5 16H16.5L14.8333 6.83333H12.3333M5.66667 6.83333V4.33333C5.66667 2.49239 7.15905 1 9 1V1C10.8409 1 12.3333 2.49238 12.3333 4.33333V6.83333M5.66667 6.83333H12.3333M5.66667 6.83333V9.33333M12.3333 6.83333V9.33333"
+        stroke={
+          cart.some((item) => item.id === pro.id) ? "#FFFFFF" : "#1A1A1A"
+        }
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </span>
+</button>
 </div>
 
 {/* Wishlist Button */}
 <button className="w-12 h-12 flex items-center justify-center rounded-full hover:bg-green-200 transition">
   <svg
+    onClick={() => {
+      dispatch(toggleWishlist({ id: pro.id, src: activeImage, name: pro.name, price: pro.price }));
+      console.log({ id: pro.id, src: activeImage, name: pro.name, price: pro.price });
+      console.log(pro);
+    }}
+    style={{ cursor: "pointer" }}
     width="52"
     height="52"
     viewBox="0 0 52 52"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <rect width="52" height="52" rx="26" fill="#20B526" fillOpacity="0.1" />
+    {/* دایره پس‌زمینه با رنگ شرطی دقیقاً مثل نمونهٔ اول */}
+    <circle
+      cx="26"
+      cy="26"
+      r="26"
+      fill={
+        wishlist.some(product => product.id === pro.id)
+          ? "#00B207"
+          : "#F2F2F2"
+      }
+    />
+    {/* آیکون قلب با خطوط شرطی */}
     <path
       d="M25.9996 33.5451C9.33328 24.3334 20.9999 14.3334 25.9996 20.6567C30.9999 14.3334 42.6666 24.3334 25.9996 33.5451Z"
-      stroke="#2C742F"
+      stroke={
+        wishlist.some(product => product.id === pro.id)
+          ? "#FFFFFF"
+          : "#1A1A1A"
+      }
       strokeWidth="1.5"
     />
   </svg>
